@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000000;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    transition: box-shadow 0.6s ease;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.canvas-wrapper {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+#starCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#starCanvas:active {
+    cursor: grabbing;
+}
+
+.play-btn {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 50px;
+    font-size: 1.5em;
+    background: rgba(100, 200, 255, 0.3);
+    border: 3px solid rgba(100, 200, 255, 0.8);
+    color: #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 15px rgba(100, 200, 255, 1);
+    box-shadow: 0 0 30px rgba(100, 200, 255, 0.5);
+    z-index: 100;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.play-btn:hover {
+    background: rgba(100, 200, 255, 0.5);
+    border-color: rgba(100, 200, 255, 1);
+    box-shadow: 0 0 50px rgba(100, 200, 255, 0.8);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-btn:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.play-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.tutorial {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 99;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.tutorial p {
+    font-size: 0.95em;
+    color: rgba(200, 220, 255, 0.8);
+    margin: 8px 0;
+    text-shadow: 0 0 10px rgba(100, 200, 255, 0.6);
+    letter-spacing: 0.5px;
+}
+
+.tutorial.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.info {
+    padding: 15px 40px;
+    text-align: center;
+    background: rgba(10, 14, 39, 0.6);
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+/* Glow animation for when collision happens */
+@keyframes collisionGlow {
+    0% {
+        box-shadow: 0 0 0 rgba(100, 200, 255, 0.8);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 150, 100, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(100, 200, 255, 0.8);
+    }
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
